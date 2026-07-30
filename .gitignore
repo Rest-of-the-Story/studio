@@ -1,0 +1,16 @@
+# Node
+node_modules/
+
+# Sanity build output / cache
+dist/
+.sanity/
+
+# Env
+.env
+.env.*
+
+# OS
+.DS_Store
+
+# Logs
+npm-debug.log*
