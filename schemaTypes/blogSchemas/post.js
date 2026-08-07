@@ -51,6 +51,14 @@ export default defineType({
       type: 'blockContent',
     }),
     defineField({
+      name: 'metaDescription',
+      title: 'Meta description (SEO)',
+      description: 'Search-result snippet, ~155 characters. Leave blank to auto-derive from the post body.',
+      type: 'text',
+      rows: 2,
+      validation: (Rule) => Rule.max(160).warning('Keep it under 160 characters so search engines don’t truncate it.'),
+    }),
+    defineField({
       name: 'finalNote',
       type: 'finalNote',
       options: {collapsible: true, collapsed: false},
