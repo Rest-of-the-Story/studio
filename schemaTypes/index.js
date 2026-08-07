@@ -42,6 +42,7 @@ import blockContent from './blogSchemas/blockContent'
 import finalNote from './blogSchemas/finalNote'
 import blogCardsSection from './blogSchemas/blogCardsSection'
 import blogCategoriesSection from './blogSchemas/blogCategoriesSection'
+import postIdea from './blogSchemas/postIdea'
 
 // Setting Imports
 import siteSettings from './settingSchemas/siteSettings'
@@ -91,8 +92,9 @@ export const schemaTypes = [
  blockContent,
  blogCardsSection,
  blogCategoriesSection,
+ postIdea,
 
  // Setting Schemas
- siteSettings 
+ siteSettings
 
 ]
