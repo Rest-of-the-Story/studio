@@ -1,0 +1,27 @@
+# Sanity Studio hosted on Netlify (studio.therestofthestory.store).
+#
+# The build command lived only in the Netlify UI and was `npm build`, which npm
+# doesn't understand — the build failed before it ever reached Sanity. Keeping
+# it here means the repo defines the build and the UI can't drift from it.
+# Note: a command set in the Netlify UI overrides this file, so clear the UI
+# field (Site configuration → Build & deploy → Build command) to let it apply.
+
+[build]
+  command = "npm run build"   # -> sanity build
+  publish = "dist"
+
+# The Studio is a single-page app: /structure/..., /vision and every deep link
+# are client-side routes. Without this, opening or refreshing one 404s.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# The Studio must not be embeddable, and it should never be indexed.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Robots-Tag = "noindex, nofollow"
