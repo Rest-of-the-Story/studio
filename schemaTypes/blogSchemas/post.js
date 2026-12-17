@@ -44,6 +44,7 @@ export default defineType({
       name: 'publishedAt',
       title: 'Published at',
       type: 'datetime',
+      description: 'Leave empty to use the date and time you click Publish. Set a future date to schedule the post.',
     }),
     defineField({
       name: 'body',

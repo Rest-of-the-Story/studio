@@ -4,6 +4,7 @@ import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemaTypes'
 import { colorInput } from '@sanity/color-input'
 import { muxInput } from 'sanity-plugin-mux-input'
+import { setPublishedAtOnPublish } from './actions/setPublishedAtOnPublish'
 
 export default defineConfig({
   name: 'the-rest-of-the-story',
@@ -21,6 +22,14 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+  },
+
+  document: {
+    // Blog posts get today's date on publish if "Published at" is empty.
+    actions: (prev, context) =>
+      context.schemaType === 'post'
+        ? prev.map((action) => (action.action === 'publish' ? setPublishedAtOnPublish(action) : action))
+        : prev,
   },
 
 })
